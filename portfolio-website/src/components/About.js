@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import styled, { keyframes, css } from 'styled-components';
+import currentDateTime from '../utils/currentDateTime';
 import { motion } from 'framer-motion';
 import { useScrollReveal, variants } from '../utils/scrollReveal';
 import { RetroTerminal } from './RetroUI';
-import GlitchImage from './GlitchImage';
 
 // Animation keyframes
 const scanline = keyframes`
@@ -106,54 +106,6 @@ const StyledText = styled.div`
   }
 `;
 
-const StyledPic = styled.div`
-  position: relative;
-  max-width: 300px;
-  filter: drop-shadow(0 0 10px rgba(100, 255, 218, 0.3));
-  transition: all 0.3s ease;
-  animation: ${float} 6s ease-in-out infinite;
-  transform-style: preserve-3d;
-  perspective: 1000px;
-  
-  &:hover {
-    filter: drop-shadow(0 0 20px rgba(100, 255, 218, 0.5));
-    transform: scale(1.05) rotateY(10deg);
-  }
-
-  @media (max-width: 768px) {
-    margin: 50px auto 0;
-    width: 70%;
-  }
-  
-  &::before {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border: 2px solid ${props => props.theme.colors.teal};
-    border-radius: 4px;
-    top: 20px;
-    left: 20px;
-    z-index: -1;
-    animation: ${css`${pulseGlow} 4s infinite`};
-    transform: translateZ(-10px);
-  }
-  
-  &::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    border-radius: 4px;
-    background: linear-gradient(45deg, rgba(100, 255, 218, 0.1), transparent);
-    top: 0;
-    left: 0;
-    z-index: 2;
-    opacity: 0.5;
-    transform: translateZ(5px);
-  }
-`;
-
 const StyledFlexContainer = styled.div`
   display: grid;
   grid-template-columns: 3fr 2fr;
@@ -194,17 +146,6 @@ const TerminalOutput = styled.div`
       font-weight: 600;
     }
   }
-`;
-
-const ImageContainer = styled.div`
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
 `;
 
 const SkillsOrbit = styled.div`
@@ -327,42 +268,6 @@ const RightColumnContent = styled.div`
   }
 `;
 
-// Enhanced GlitchingPhoto component that alternates between images
-const GlitchingPhoto = () => {
-  const [currentImage, setCurrentImage] = useState(0);
-  const images = [
-    "https://drive.google.com/file/d/1GrPnliwRhhgTb2sWnSEPZ1PDTsrdoITo/view?usp=sharing",
-    "https://drive.google.com/file/d/1GrPnliwRhhgTb2sWnSEPZ1PDTsrdoITo/view?usp=sharing"
-  ];
-
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      // Randomly decide if we should glitch
-      if (Math.random() > 0.7) {
-        // Switch to random alternative image
-        const randomAlt = Math.floor(Math.random() * (images.length - 1)) + 1;
-        setCurrentImage(randomAlt);
-        
-        // Set timeout to return to main image
-        setTimeout(() => {
-          setCurrentImage(0);
-        }, 200 + Math.random() * 300);
-      }
-    }, 2000);
-
-    return () => clearInterval(intervalId);
-  }, []);
-
-  return (
-    <GlitchImage
-      src={images[currentImage]}
-      alt="Anubhav's Photo"
-      width="300px"
-      height="300px"
-    />
-  );
-};
-
 // Skills orbit data
 const skillsOrbitData = [
   { name: "React", orbit: 120, speed: "15s", zOffset: 0 },
@@ -370,13 +275,13 @@ const skillsOrbitData = [
   { name: "Python", orbit: 120, speed: "15s", zOffset: 0, startAngle: 240 },
   { name: "TypeScript", orbit: 180, speed: "20s", zOffset: 20 },
   { name: "MongoDB", orbit: 180, speed: "20s", zOffset: 20, startAngle: 72 },
-  { name: "Redux", orbit: 180, speed: "20s", zOffset: 20, startAngle: 144 },
+  { name: "Redis", orbit: 180, speed: "20s", zOffset: 20, startAngle: 144 },
   { name: "NextJS", orbit: 180, speed: "20s", zOffset: 20, startAngle: 216 },
-  { name: "Git", orbit: 180, speed: "20s", zOffset: 20, startAngle: 288 },
+  { name: "Java", orbit: 180, speed: "20s", zOffset: 20, startAngle: 288 },
   { name: "SQL", orbit: 220, speed: "25s", zOffset: -20 },
   { name: "Docker", orbit: 220, speed: "25s", zOffset: -20, startAngle: 60 },
   { name: "C++", orbit: 220, speed: "25s", zOffset: -20, startAngle: 120 },
-  { name: "Django", orbit: 220, speed: "25s", zOffset: -20, startAngle: 180 }
+  { name: "Rust", orbit: 220, speed: "25s", zOffset: -20, startAngle: 180 }
 ];
 
 const About = () => {
@@ -384,7 +289,7 @@ const About = () => {
   
   // Set username and date from the context provided
   const [username] = useState("itsanubhav009");
-  const [currentDate] = useState("2025-07-08 07:48:45");
+  const [currentDate] = useState(currentDateTime);
 
   return (
     <StyledAboutSection id="about">
@@ -401,7 +306,6 @@ const About = () => {
       <StyledFlexContainer>
         <StyledText>
           <motion.div
-            ref={ref}
             initial="hidden"
             animate={controls}
             variants={variants}
@@ -411,19 +315,36 @@ const About = () => {
                 <div className="command">cat education.txt</div>
                 <div className="response">
                   <strong>Indian Institute of Information Technology Senapati, Manipur</strong>
-                  <br />B.Tech in Computer Science — Graduating June 2026 | CPI: 8.39/10.0
-                  <br />Relevant Coursework: Operating Systems, DBMS, Networks, Software Engineering, Web Development, AI
+                  <br />B.Tech in Computer Science & Engineering — 2022–2026 | SPI: 8.50/10.0
+                  <br />Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, DBMS, Computer Networks, Software Engineering, AI
                 </div>
                 
                 
                 
                 <div className="command">cat skills.txt</div>
                 <div className="response">
-                  <strong>Programming:</strong> Python, C++, SQL, MATLAB, JavaScript, HTML/CSS, Rust, Go, PHP, XML
-                  <br /><strong>Database:</strong> MySQL, MongoDB, SQLite, PostgreSQL
-                  <br /><strong>Frameworks:</strong> React, Node.js, Express.js, Next.js, Django, Flutter, NumPy, Pandas
-                  <br /><strong>Tools:</strong> Git, Docker, Kubernetes, Jenkins, Apache, Chart.js, Android Studio
-                  <br /><strong>Concepts:</strong> OOP, DSA, RESTful APIs, Agile, CI/CD, Microservices
+                  <strong>Programming:</strong> TypeScript, JavaScript, Python, Java, C++, Rust, Go, Dart, SQL, PHP, MATLAB, HTML/CSS, XML
+                  <br /><strong>Database:</strong> PostgreSQL, MySQL, Redis, MongoDB, SQLite, Prisma, TypeORM
+                  <br /><strong>Frameworks:</strong> React, Next.js, Node.js, Express.js, NestJS, Spring Boot, FastAPI, Django, Flutter, React Native, PyTorch, NumPy, Pandas
+                  <br /><strong>Tools:</strong> Git, Docker, Kubernetes, GitHub Actions, Jenkins, Prometheus, Grafana, Datadog, Luciq, Firebase Analytics, Kafka, NATS, Apache, Chart.js, Android Studio
+                  <br /><strong>Concepts:</strong> OOP, DSA, RESTful APIs, Webhooks, JWT, Agile, CI/CD, Microservices, LLM tool calling, MCP
+                </div>
+
+                <div className="command">cat open-source.txt</div>
+                <div className="response">
+                  <strong>14 merged pull requests</strong>
+                  <br /><strong>Apache Arrow:</strong> per-row error handling for JSON in the Rust library
+                  <br /><strong>Apache Iggy:</strong> 4 PRs to the Node.js SDK's decoders and tests
+                  <br /><strong>Sprocket:</strong> 4 PRs to a Rust workflow engine and its editor support
+                  <br /><strong>Dreamshift:</strong> 5 fixes to an AI agent platform in TypeScript
+                </div>
+
+                <div className="command">cat achievements.txt</div>
+                <div className="response">
+                  <strong>Problem solving:</strong> 500+ DSA problems across LeetCode, CodeChef and Codeforces; 2-star on CodeChef
+                  <br /><strong>Cloud Computing Club:</strong> co-led it and taught Git and Python to 50+ students
+                  <br /><strong>Innovate Startup Ideas:</strong> mentored 20+ students and coached 3 winning teams
+                  <br /><strong>Smart India Hackathon:</strong> built E-Vidhi in 36 hours
                 </div>
                 
                 
@@ -439,18 +360,11 @@ const About = () => {
 
         <RightColumnContent>
           <motion.div
-            ref={ref}
             initial="hidden"
             animate={controls}
             variants={variants}
           >
-            <ImageContainer>
-              <StyledPic>
-                <GlitchingPhoto />
-              </StyledPic>
-            </ImageContainer>
-
-            {/* 3D Skills Orbit directly below profile picture */}
+            {/* 3D Skills Orbit */}
             <SkillsOrbit>
               <h3 className="skills-heading">Technical Universe</h3>
               

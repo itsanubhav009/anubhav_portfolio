@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import styled from 'styled-components';
+import currentDateTime from '../utils/currentDateTime';
 import { motion } from 'framer-motion';
 import { useScrollReveal, variants } from '../utils/scrollReveal';
 import RetroButton from './RetroButton';
@@ -266,8 +267,6 @@ const Contact = () => {
   });
   const [formStatus, setFormStatus] = useState({ message: '', success: false, visible: false });
 
-  // Current date and username information
-  const currentDateTime = "2025-07-11 14:51:24";
   const username = "itsanubhav009";
 
   const handleChange = (e) => {
@@ -348,7 +347,7 @@ const Contact = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          I'm currently looking for new opportunities to collaborate on exciting projects.
+          I'm based in Bengaluru, India, and open to remote full-time and contract work in any timezone.
           Whether you have a question, a project idea, or just want to say hello,
           I'll do my best to get back to you as soon as possible!
         </StyledText>

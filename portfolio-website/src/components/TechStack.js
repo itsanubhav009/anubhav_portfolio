@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback, memo } from 'react';
 import styled, { keyframes, css } from 'styled-components';
+import currentDateTime from '../utils/currentDateTime';
 
 // Tech Logos (Base64 or import paths)
 const techLogos = {
@@ -23,6 +24,26 @@ const techLogos = {
   PostgreSQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
   Firebase: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg',
   Figma: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg',
+  Java: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg',
+  Rust: 'https://cdn.simpleicons.org/rust/DEA584',
+  Go: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original-wordmark.svg',
+  Cpp: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg',
+  Spring: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg',
+  Nest: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg',
+  FastAPI: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg',
+  Redis: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg',
+  MySQL: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg',
+  Prisma: 'https://cdn.simpleicons.org/prisma/8E9BEF',
+  Flutter: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg',
+  Claude: 'https://cdn.simpleicons.org/claude/D97757',
+  PyTorch: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
+  GitHubActions: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg',
+  Prometheus: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg',
+  Grafana: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg',
+  Datadog: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/datadog/datadog-original.svg',
+  Kafka: 'https://cdn.simpleicons.org/apachekafka/C9D1D9',
+  Tailwind: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
+  Vitest: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitest/vitest-original.svg',
   Default: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/devicon/devicon-original.svg'
 };
 
@@ -809,8 +830,6 @@ const RetroStatusBar = styled.div`
 
 // Main TechStack component
 const TechStack = () => {
-  // Current date/time and username as specified
-  const currentDateTime = "2025-07-07 15:25:40";
   const username = "itsanubhav009";
   
   const [activeFilter, setActiveFilter] = useState('all');
@@ -818,6 +837,138 @@ const TechStack = () => {
   
   // Main skills data
   const techSkills = [
+    {
+      name: 'Python',
+      usedIn: 'Countersign',
+      category: 'Languages',
+      logo: 'Python'
+    },
+    {
+      name: 'Java',
+      usedIn: 'Vaultrail',
+      category: 'Languages',
+      logo: 'Java'
+    },
+    {
+      name: 'Rust',
+      usedIn: 'Sprocket PRs',
+      category: 'Languages',
+      logo: 'Rust'
+    },
+    {
+      name: 'Go',
+      usedIn: 'Slipstream',
+      category: 'Languages',
+      logo: 'Go'
+    },
+    {
+      name: 'C++',
+      usedIn: 'DomainVault',
+      category: 'Languages',
+      logo: 'Cpp'
+    },
+    {
+      name: 'Spring Boot',
+      usedIn: 'Vaultrail',
+      category: 'Backend',
+      logo: 'Spring'
+    },
+    {
+      name: 'NestJS',
+      usedIn: 'VitalQueue',
+      category: 'Backend',
+      logo: 'Nest'
+    },
+    {
+      name: 'FastAPI',
+      usedIn: 'Faultframe',
+      category: 'Backend',
+      logo: 'FastAPI'
+    },
+    {
+      name: 'Redis',
+      usedIn: 'Floodgate',
+      category: 'Database',
+      logo: 'Redis'
+    },
+    {
+      name: 'MySQL',
+      usedIn: 'VitalQueue',
+      category: 'Database',
+      logo: 'MySQL'
+    },
+    {
+      name: 'Prisma',
+      usedIn: 'Blooph',
+      category: 'Database',
+      logo: 'Prisma'
+    },
+    {
+      name: 'Flutter',
+      usedIn: 'Blooph',
+      category: 'Mobile',
+      logo: 'Flutter'
+    },
+    {
+      name: 'Claude API',
+      usedIn: 'Baton',
+      category: 'AI',
+      logo: 'Claude'
+    },
+    {
+      name: 'PyTorch',
+      usedIn: 'Faultframe',
+      category: 'AI',
+      logo: 'PyTorch'
+    },
+    {
+      name: 'GitHub Actions',
+      usedIn: 'Floodgate',
+      category: 'DevOps',
+      logo: 'GitHubActions'
+    },
+    {
+      name: 'Prometheus',
+      usedIn: 'Floodgate',
+      category: 'DevOps',
+      logo: 'Prometheus'
+    },
+    {
+      name: 'Grafana',
+      usedIn: 'Floodgate',
+      category: 'DevOps',
+      logo: 'Grafana'
+    },
+    {
+      name: 'Datadog',
+      usedIn: 'Motive',
+      category: 'DevOps',
+      logo: 'Datadog'
+    },
+    {
+      name: 'Kafka',
+      usedIn: 'Slipstream',
+      category: 'Backend',
+      logo: 'Kafka'
+    },
+    {
+      name: 'Firebase',
+      usedIn: 'Blooph',
+      category: 'Mobile',
+      logo: 'Firebase'
+    },
+    {
+      name: 'Tailwind CSS',
+      usedIn: 'Capital Compass',
+      category: 'Frontend',
+      logo: 'Tailwind'
+    },
+    {
+      name: 'Vitest',
+      usedIn: 'Meridian Fleet',
+      category: 'Testing',
+      logo: 'Vitest'
+    },
     {
       name: 'JavaScript',
       level: 90,
@@ -1018,13 +1169,19 @@ const TechStack = () => {
                   alt={skill.name}
                 />
                 <div className="skill-name">{skill.name}</div>
-                <div className="skill-level">LEVEL: {skill.level}%</div>
-                <div className="skill-bar">
-                  <div 
-                    className="skill-progress"
-                    style={{ width: `${skill.level}%` }}
-                  ></div>
-                </div>
+                {skill.usedIn ? (
+                  <div className="skill-level" style={{ textAlign: 'center' }}>USED IN:<br />{skill.usedIn}</div>
+                ) : (
+                  <>
+                    <div className="skill-level">LEVEL: {skill.level}%</div>
+                    <div className="skill-bar">
+                      <div 
+                        className="skill-progress"
+                        style={{ width: `${skill.level}%` }}
+                      ></div>
+                    </div>
+                  </>
+                )}
               </RetroSkillCard>
             ))}
           </RetroSkillsGrid>

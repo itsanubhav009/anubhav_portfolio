@@ -62,8 +62,8 @@ const RetroText = ({
       
       const typingInterval = setInterval(() => {
         if (indexRef.current < text.length) {
-          setDisplayedText(prev => prev + text.charAt(indexRef.current));
           indexRef.current += 1;
+          setDisplayedText(text.slice(0, indexRef.current));
         } else {
           clearInterval(typingInterval);
           setIsTyping(false);

@@ -513,7 +513,7 @@ const Hero = () => {
   };
   
   // Resume URL
-  const resumeUrl = "https://drive.google.com/file/d/1G3i8AejuSTkrrU99bPbsx89fItmUdIdq/view?usp=sharing";
+  const resumeUrl = "/Anubhav-Gupta-Resume.pdf";
 
   return (
     <StyledHeroSection id="hero">
@@ -560,8 +560,9 @@ const Hero = () => {
         
         <StyledDescription variants={childVariants}>
           I'm a software engineer specializing in building exceptional digital experiences. 
-          Currently a B.Tech student at Indian Institute of Information Technology Senapati, Manipur
-          with a CPI of 8.39/10.0, focusing on accessible, human-centered products.
+          Currently a full-stack engineer at Blooph, building a commerce platform for web, Android and iOS.
+          Previously at Motive. B.Tech in Computer Science from IIIT Senapati, Manipur, 2026.
+          Based in Bengaluru, India.
         </StyledDescription>
         
         <ButtonContainer variants={childVariants}>

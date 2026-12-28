@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import currentDate from '../utils/currentDateTime';
 import './RetroLoader.css';
 
 const logoAsciiArt = `
@@ -18,8 +19,6 @@ const RetroLoader = ({ finishLoading }) => {
   const [interlace, setInterlace] = useState(false);
   const [rgbShift, setRgbShift] = useState(false);
   
-  // Updated exact date/time and username
-  const currentDate = "2025-06-23 15:15:00";
   const username = "itsanubhav009";
 
   useEffect(() => {

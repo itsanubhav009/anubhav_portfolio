@@ -141,7 +141,7 @@ const Social = () => {
             href="mailto:anubhav22717@gmail.com"
             variants={itemVariants}
           >
-            hello@example.com
+            anubhav22717@gmail.com
           </StyledEmailLink>
         </motion.div>
       </StyledSideElement>

@@ -1,5 +1,6 @@
 import React from 'react';
 import styled, { keyframes, css } from 'styled-components';
+import currentDateTime from '../utils/currentDateTime';
 import { retroGrid, neonText } from '../styles/effects/RetroEffects';
 
 const blink = keyframes`
@@ -120,10 +121,10 @@ const Footer = () => {
                 strokeLinejoin="round"
                 className="feather feather-star"
               >
-                <title>Star</title>
+                <title>Public repositories</title>
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
               </svg>
-              <span>100</span>
+              <span>70 repos</span>
             </span>
             <span>
               <svg
@@ -137,19 +138,19 @@ const Footer = () => {
                 strokeLinejoin="round"
                 className="feather feather-git-branch"
               >
-                <title>Fork</title>
+                <title>Merged open-source pull requests</title>
                 <line x1="6" y1="3" x2="6" y2="15" />
                 <circle cx="18" cy="6" r="3" />
                 <circle cx="6" cy="18" r="3" />
                 <path d="M18 9a9 9 0 0 1-9 9" />
               </svg>
-              <span>25</span>
+              <span>14 merged PRs</span>
             </span>
           </div>
           
           <div className="timestamp">
             <span className="terminal-prefix">$</span> whoami && date<br/>
-            <span className="terminal-prefix">&gt;</span> LOGIN: itsanubhav009 • 2025-06-23 06:00:11<span className="cursor"></span>
+            <span className="terminal-prefix">&gt;</span> LOGIN: itsanubhav009 • {currentDateTime}<span className="cursor"></span>
           </div>
         </a>
       </StyledCredit>

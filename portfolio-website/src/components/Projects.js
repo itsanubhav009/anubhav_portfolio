@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import styled, { keyframes, css, createGlobalStyle } from 'styled-components';
+import currentDateTime from '../utils/currentDateTime';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useScrollReveal, variants } from '../utils/scrollReveal';
 
@@ -1675,14 +1676,374 @@ const BootSequence = ({ onComplete }) => {
 // Enhanced project data with image URLs
 const projectsData = [
   {
+    id: 9,
+    title: "Vaultrail",
+    shortDescription: "Payments ledger that never moves the same money twice.",
+    description: "A payment and wallet ledger with transfers, holds, captures and refunds. A request sent twice moves money once, parallel requests cannot spend the same money, and PostgreSQL itself rejects a ledger that does not add up.",
+    tech: ["Java 21", "Spring Boot", "PostgreSQL", "Redis", "JWT"],
+    github: "https://github.com/itsanubhav009/vaultrail",
+    external: "",
+    date: "December 2026",
+    category: "backend",
+    imageUrl: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "250 parallel transfers on money for 100: exactly 100 succeed",
+      "50 simultaneous copies of one request move money once",
+      "Runs with pessimistic or optimistic locking, chosen by one setting",
+      "96 unit and integration tests"
+    ]
+  },
+  {
+    id: 10,
+    title: "Floodgate",
+    shortDescription: "Distributed rate limiter and caching API gateway.",
+    description: "A rate-limiting and caching gateway. Several instances share one set of limits through atomic Redis Lua scripts, and each route decides what happens if Redis fails.",
+    tech: ["TypeScript", "Redis Lua", "Docker", "Prometheus", "k6"],
+    github: "https://github.com/itsanubhav009/floodgate",
+    external: "",
+    date: "December 2026",
+    category: "backend",
+    imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "20,000 racing requests against a limit of 500: exactly 500 admitted",
+      "11,000 requests/s with 6.4 ms p99 on three instances on one laptop",
+      "Token bucket and two sliding window limiters",
+      "Circuit breaker, shared cache and a Grafana dashboard"
+    ]
+  },
+  {
+    id: 11,
+    title: "Countersign",
+    shortDescription: "AI support agent and MCP server with human approval.",
+    description: "A customer-support agent and its MCP server. Risky actions wait for a person, the server refuses to act without a quoted rule, and every call goes into a tamper-evident audit log.",
+    tech: ["Python", "MCP", "LLM Evals", "Tool Calling"],
+    github: "https://github.com/itsanubhav009/countersign",
+    external: "",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "Solved 16 of 20 unseen support tickets, up from 10 for the baseline",
+      "No wrong refunds or cancellations, against 4 tickets for the baseline",
+      "Refunds and cancellations above ₹2,000 need human approval",
+      "40-case evaluation harness that runs on GitHub Actions"
+    ]
+  },
+  {
+    id: 12,
+    title: "Tether",
+    shortDescription: "Crash-resumable runtime for LLM agents.",
+    description: "A durable execution runtime for LLM agents. Every step is committed to PostgreSQL, so when a worker dies another one continues the run without repeating the model calls already saved.",
+    tech: ["TypeScript", "PostgreSQL", "Anthropic SDK", "Docker"],
+    github: "https://github.com/boolean-works/tether",
+    external: "",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "60 of 60 runs finished through 68 random process kills",
+      "240 of 240 webhook effects applied exactly once",
+      "0.59 ms of overhead per agent step",
+      "Stops a run that goes over its budget"
+    ]
+  },
+  {
+    id: 13,
+    title: "Slipstream",
+    shortDescription: "Real-time stream processor for vehicle telemetry.",
+    description: "A stream processor for fleet telemetry. It computes windowed totals and detects anomalies, and stays correct when readings arrive late, twice or out of order.",
+    tech: ["Go", "Kafka", "PostgreSQL", "Redis", "gRPC"],
+    github: "https://github.com/boolean-works/slipstream",
+    external: "",
+    date: "December 2026",
+    category: "backend",
+    imageUrl: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "50,059 readings/s on a 4-vCPU machine with history indexing off",
+      "1,384 windows identical to an uninterrupted run after a kill and restart",
+      "Late readings are counted, never silently dropped",
+      "Live state over gRPC and HTTP"
+    ]
+  },
+  {
+    id: 19,
+    title: "CohortGate",
+    shortDescription: "Seat reservations that never oversell a live class.",
+    description: "A reservation service for live classes. A learner can hold a seat for two minutes, confirm it or release it, and simultaneous requests can never take more seats than exist.",
+    tech: ["Java 21", "Spring Boot", "MySQL", "Kafka", "Redis"],
+    github: "https://github.com/boolean-works/cohort-gate",
+    external: "",
+    date: "December 2026",
+    category: "backend",
+    imageUrl: "/projects/cohort-gate.jpg",
+    keyFeatures: [
+      "100 simultaneous requests for 10 seats: 10 accepted, 90 refused",
+      "Row locks decide who gets the last seat",
+      "Safe to retry a hold, confirmation or cancellation",
+      "Seat events saved with the change, then sent to Kafka"
+    ]
+  },
+  {
+    id: 20,
+    title: "Faultframe",
+    shortDescription: "Steel fault classifier that flags cases for human review.",
+    description: "A small PyTorch network sorts steel plate defects into seven classes. A dashboard shows which predictions a person should check first, next to similar training examples.",
+    tech: ["Python", "PyTorch", "FastAPI", "Docker"],
+    github: "https://github.com/itsanubhav009/faultframe",
+    external: "",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "/projects/faultframe.jpg",
+    keyFeatures: [
+      "0.764 macro F1, against 0.712 for logistic regression",
+      "87.7% accuracy on the 62.5% of test cases it accepts",
+      "Adjustable confidence cutoff for human review",
+      "Shows three similar training examples per case"
+    ]
+  },
+  {
+    id: 14,
+    title: "Meridian Fleet",
+    shortDescription: "Ride booking for customers, drivers and dispatchers.",
+    description: "A fleet booking and tracking platform with separate views for customers, drivers and dispatchers. The database guarantees that two drivers never hold the same ride. Demo accounts are on the sign-in page.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Vitest"],
+    github: "https://github.com/boolean-works/meridian-fleet",
+    external: "https://meridian-fleet-eight.vercel.app",
+    date: "August 2026",
+    category: "web",
+    imageUrl: "/projects/meridian-fleet.jpg",
+    keyFeatures: [
+      "Row locks and partial unique indexes prevent double assignment",
+      "Role-based access for three kinds of user",
+      "77 tests, including races against a real PostgreSQL",
+      "Ride status tracked from request to completion"
+    ]
+  },
+  {
+    id: 21,
+    title: "Capital Compass",
+    shortDescription: "Financial news site with its own CMS.",
+    description: "A financial news site, live as Smart Money Express, with its own admin panel. It is one Next.js and Payload CMS codebase, with server-side rendering and structured data for search engines.",
+    tech: ["Next.js 15", "Payload CMS", "PostgreSQL", "Tailwind CSS"],
+    github: "",
+    external: "https://capital-compass-gamma.vercel.app",
+    date: "Aug 2026 - Nov 2026",
+    category: "web",
+    imageUrl: "/projects/capital-compass.jpg",
+    keyFeatures: [
+      "4 content collections managed from one admin panel",
+      "Sitemap generated automatically",
+      "JSON-LD structured data for search",
+      "Server-side rendered pages"
+    ]
+  },
+  {
+    id: 15,
+    title: "Baton",
+    shortDescription: "AI WhatsApp booking assistant for salons and clinics.",
+    description: "A WhatsApp assistant that answers from the business's own price list, books real appointment times and hands difficult chats to a person.",
+    tech: ["Next.js", "Claude API", "TypeScript", "Redis"],
+    github: "https://github.com/boolean-works/baton-ai-whatsapp-assistant",
+    external: "https://baton-ai-whatsapp-assistant.vercel.app",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "/projects/baton.jpg",
+    keyFeatures: [
+      "Claude tool calling for prices, slots, bookings and hand-off",
+      "Every answer shows the source it used",
+      "Bookings are checked again against live availability",
+      "Scripted fallback when the AI is unavailable"
+    ]
+  },
+  {
+    id: 16,
+    title: "Formwire",
+    shortDescription: "Visual enquiry-to-CRM workflow automation.",
+    description: "A visual flow builder backed by a real executor, so a form submission reaches the CRM, WhatsApp, email and Slack.",
+    tech: ["Next.js", "React Flow", "TypeScript", "Node.js"],
+    github: "https://github.com/boolean-works/formwire-automation",
+    external: "https://formwire-automation.vercel.app",
+    date: "December 2026",
+    category: "web",
+    imageUrl: "/projects/formwire.jpg",
+    keyFeatures: [
+      "Drag-and-drop flows with test runs you can watch",
+      "Retries with exponential backoff",
+      "A form submitted twice runs once",
+      "Run log showing each step and attempt"
+    ]
+  },
+  {
+    id: 23,
+    title: "Fairlead",
+    shortDescription: "MCP server that lets AI assistants book safely.",
+    description: "A remote Model Context Protocol server for a sample clinic. Claude, Cursor or any MCP client can look up free appointments, and can book or cancel only with a key and a separate confirmation step.",
+    tech: ["TypeScript", "MCP", "Next.js", "Redis"],
+    github: "https://github.com/boolean-works/fairlead-mcp-server",
+    external: "https://fairlead-mcp-server.vercel.app",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "/projects/fairlead.jpg",
+    keyFeatures: [
+      "8 tools: 4 open to everyone, 4 that need a key",
+      "Each booking is confirmed with a single-use code",
+      "The slot is checked again before it is booked",
+      "Browser playground that shows every message"
+    ]
+  },
+  {
+    id: 24,
+    title: "Plumbline",
+    shortDescription: "Test suites for AI assistants.",
+    description: "Plays real customer conversations against a live AI assistant, checks each reply against what the business offers, and shows what a change would break before it ships.",
+    tech: ["Next.js", "TypeScript", "Claude API", "Playwright"],
+    github: "https://github.com/boolean-works/plumbline-ai-agent-testing",
+    external: "https://plumbline-ai-agent-testing.vercel.app",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "/projects/plumbline.jpg",
+    keyFeatures: [
+      "23 test cases for accuracy, booking, hand-off and safety",
+      "Found six real problems in Baton, my own assistant",
+      "Compares two runs case by case",
+      "Release check for CI that fails below a chosen score"
+    ]
+  },
+  {
+    id: 25,
+    title: "Lectern",
+    shortDescription: "Answers from your documents, with the page cited.",
+    description: "Upload PDFs and ask questions in plain English. Each answer shows the page it came from, and when the documents do not cover a question, it says so.",
+    tech: ["Python", "FastAPI", "Next.js", "Claude API"],
+    github: "https://github.com/boolean-works/lectern-document-assistant",
+    external: "https://lectern-document-assistant.vercel.app",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "/projects/lectern.jpg",
+    keyFeatures: [
+      "Each citation opens the exact page",
+      "Says when the documents have no answer",
+      "BM25 search written from scratch, with no vector database",
+      "75 tests across the API and the web app"
+    ]
+  },
+  {
+    id: 26,
+    title: "Wrenline",
+    shortDescription: "AI voice receptionist for clinics.",
+    description: "A voice receptionist you can talk to in the browser. It books from the clinic's diary, answers common questions and takes a message when it cannot help.",
+    tech: ["Next.js", "TypeScript", "Claude API", "Web Speech API"],
+    github: "https://github.com/boolean-works/wrenline-ai-receptionist",
+    external: "https://wrenline-ai-receptionist.vercel.app",
+    date: "December 2026",
+    category: "ai",
+    imageUrl: "/projects/wrenline.jpg",
+    keyFeatures: [
+      "Rechecks every slot on the server before booking",
+      "Emergency phrases skip the AI and tell the caller to ring 999",
+      "Declines clinical questions and offers a call back",
+      "Call summary and transcript for staff"
+    ]
+  },
+  {
+    id: 27,
+    title: "Gangway",
+    shortDescription: "SaaS starter with teams, roles and billing.",
+    description: "The groundwork a SaaS product needs before its first feature: accounts, organisations, invites, roles and per-seat billing.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL", "Stripe"],
+    github: "https://github.com/boolean-works/gangway-saas-starter",
+    external: "https://gangway-saas-starter.vercel.app",
+    date: "December 2026",
+    category: "web",
+    imageUrl: "/projects/gangway.jpg",
+    keyFeatures: [
+      "Owner, admin and member roles checked on the server",
+      "Per-seat billing driven by signed Stripe webhooks",
+      "Each Stripe event is applied only once",
+      "57 tests, including runs against a real PostgreSQL"
+    ]
+  },
+  {
+    id: 28,
+    title: "Tradewren",
+    shortDescription: "Home-services booking app for iOS, Android and web.",
+    description: "A booking app for home-services companies, built from one Expo codebase, with upfront prices, live tracking and a staff mode for the crew. The live link opens the web build.",
+    tech: ["Expo", "React Native", "TypeScript", "Stripe"],
+    github: "https://github.com/boolean-works/tradewren-home-services-app",
+    external: "https://tradewren-home-services-app.vercel.app",
+    date: "December 2026",
+    category: "mobile",
+    imageUrl: "/projects/tradewren.jpg",
+    keyFeatures: [
+      "Upfront prices and two-hour arrival windows",
+      "Live map tracking with an ETA",
+      "Staff mode with the crew's daily job list",
+      "Stripe checkout, with a test mode for the demo"
+    ]
+  },
+  {
+    id: 17,
+    title: "Webhook Relay",
+    shortDescription: "Durable webhook queue with retries and replay.",
+    description: "Receives a webhook, saves it and acknowledges it at once, then delivers it from a separate worker until it lands or runs out of attempts.",
+    tech: ["Next.js", "Node.js", "TypeScript", "PostgreSQL"],
+    github: "https://github.com/itsanubhav009/ingest_url",
+    external: "",
+    date: "August 2026",
+    category: "backend",
+    imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "Acknowledges requests in about 40 ms",
+      "6 attempts with exponential backoff and jitter",
+      "HMAC-SHA256 signed deliveries",
+      "Dashboard with a replay button"
+    ]
+  },
+  {
+    id: 18,
+    title: "BhuMe Boundary Correction",
+    shortDescription: "Aligns land-plot boundaries to satellite imagery.",
+    description: "Corrects drifted land-plot outlines by matching each one to the field visible in satellite imagery, and flags plots where no confident fix exists.",
+    tech: ["Python", "NumPy", "SciPy", "GeoJSON"],
+    github: "https://github.com/itsanubhav009/bhume-boundary",
+    external: "",
+    date: "June 2026",
+    category: "ai",
+    imageUrl: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "Boundary IoU raised from 0.612 to 0.712 in one village",
+      "Boundary IoU raised from 0.510 to 0.544 in a second village",
+      "Sobel edge images with FFT cross-correlation",
+      "Confidence score for every correction"
+    ]
+  },
+  {
+    id: 22,
+    title: "VitalQueue",
+    shortDescription: "Clinic appointments and patient queue management.",
+    description: "A front-desk system for clinics that handles walk-in queues, appointments and doctor schedules, with urgent patients ranked ahead of routine ones.",
+    tech: ["Next.js 14", "NestJS", "TypeORM", "MySQL"],
+    github: "https://github.com/boolean-works/clinic-backend",
+    external: "",
+    date: "July 2025",
+    category: "web",
+    imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    keyFeatures: [
+      "Urgent and normal priority queues",
+      "Appointment slot conflict detection",
+      "Doctor status updates as patients move through",
+      "JWT sign-in for clinic staff"
+    ]
+  },
+  {
     id: 1,
     title: "SEO Analyzer",
     shortDescription: "Real-time SEO analysis tool with 6 key metrics.",
     description: "A comprehensive SEO tool that provides instant feedback on 6 key on-page metrics to help optimize content for search engines. The analyzer evaluates keyword usage, meta descriptions, heading structure, content quality, and more.",
     tech: ["React", "Node.js", "Express.js", "TextRazor API"],
-    github: "https://github.com/itsanubhav009/seo-analyzer",
+    github: "https://github.com/boolean-works/seo_analyzer",
     external: "https://seo-analyzer-2b8f.vercel.app",
-    date: "May 2024 - June 2024",
+    date: "May 2025 - June 2025",
     category: "web",
     imageUrl: "https://images.unsplash.com/photo-1562577309-4932fdd64cd1?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
@@ -1698,9 +2059,9 @@ const projectsData = [
     shortDescription: "Context-aware chatbot with semantic search capabilities.",
     description: "A sophisticated AI chatbot system that maintains context across conversations and leverages two open-source models to generate more accurate and relevant responses. The system integrates a vector database for efficient semantic search across a large document collection.",
     tech: ["Python", "LangChain", "Hugging Face", "Vector Database"],
-    github: "https://github.com/itsanubhav009/ai-agent-chatbot",
+    github: "",
     external: "",
-    date: "Jan 2024 - March 2024",
+    date: "Jan 2025 - March 2025",
     category: "ai",
     imageUrl: "https://images.unsplash.com/photo-1488229297570-58520851e868?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
@@ -1713,19 +2074,19 @@ const projectsData = [
   {
     id: 3,
     title: "DomainVault",
-    shortDescription: "Mail server with custom domain control and spam protection.",
-    description: "A comprehensive mail server solution with customizable domain settings and robust security features. The system handles multiple simultaneous connections efficiently through multi-threading and provides integrated spam reporting and filtering capabilities.",
+    shortDescription: "Mail server with custom domain control and spam reporting.",
+    description: "A mail server written in C++ where users can register their own domains and control who may use them. It handles simultaneous connections through multi-threading and lets users report spam.",
         tech: ["C++", "SMTP", "POP3", "SQLite", "Multi-threading"],
-    github: "https://github.com/itsanubhav009/domainvault",
+    github: "https://github.com/itsanubhav009/mail-server-project",
     external: "",
-    date: "July 2023 - Oct 2023",
+    date: "July 2024 - Oct 2024",
     category: "backend",
     imageUrl: "https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
       "Custom domain email management with administrative controls",
-      "Secure attachment handling with encryption and virus scanning",
+      "Email with file attachments",
       "Multi-threaded architecture supporting 25+ simultaneous client sessions",
-      "Integrated spam detection and reporting system"
+      "Spam reports tracked against each sender"
     ]
   },
   {
@@ -1734,9 +2095,9 @@ const projectsData = [
     shortDescription: "Spatial route-matching platform with interactive maps.",
     description: "A route-matching platform that uses complex spatial queries to connect users traveling on similar routes. The application features an interactive map interface and enables user discovery and communication based on route proximity.",
     tech: ["React.js", "Node.js", "PostGIS", "Supabase"],
-    github: "https://github.com/itsanubhav009/intelliroute",
+    github: "",
     external: "",
-    date: "Feb 2024 - April 2024",
+    date: "Feb 2025 - April 2025",
     category: "web",
     imageUrl: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
@@ -1752,11 +2113,11 @@ const projectsData = [
     shortDescription: "High-performance TCP chat server with auth system.",
     description: "A resilient TCP chat server built to handle high traffic and maintain low latency even under load. The system uses multi-threading with pthreads for efficient resource utilization and includes a secure authentication system.",
     tech: ["C++", "Socket Programming", "Pthreads", "Authentication"],
-    github: "https://github.com/itsanubhav009/mcp-server",
+    github: "",
     external: "",
-    date: "May 2023 - June 2023",
+    date: "May 2025 - June 2025",
     category: "networking",
-    imageUrl: "https://images.unsplash.com/photo-1551651653-c5dcb914d809?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
       "High-performance architecture supporting 50+ concurrent clients",
       "Multi-threaded design using pthreads for optimized resource usage",
@@ -1770,9 +2131,9 @@ const projectsData = [
     shortDescription: "Interactive dashboard with real-time metrics visualization.",
     description: "A responsive data visualization dashboard that integrates with multiple REST APIs to present complex data through intuitive, interactive charts. The dashboard helps users understand trends and patterns in real-time metrics.",
     tech: ["Next.js", "Chart.js", "Tailwind CSS", "REST APIs"],
-    github: "https://github.com/itsanubhav009/data-viz-dashboard",
+    github: "",
     external: "",
-    date: "July 2023 - Aug 2023",
+    date: "July 2024 - Aug 2024",
     category: "web",
     imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
@@ -1788,7 +2149,7 @@ const projectsData = [
     shortDescription: "Secure lawyer-client platform with real-time chat.",
     description: "A secure platform connecting lawyers and clients, featuring real-time communication, document sharing, and case management. The system uses JWT for authentication and MongoDB for efficient data management.",
     tech: ["MERN Stack", "Socket.io", "JWT", "MongoDB"],
-    github: "https://github.com/itsanubhav009/e-vidhi",
+    github: "",
     external: "",
     date: "Nov 2023 - Dec 2023",
     category: "web",
@@ -1805,10 +2166,10 @@ const projectsData = [
     title: "Portfolio Website",
     shortDescription: "Interactive personal portfolio with retro aesthetics.",
     description: "A personal portfolio website featuring interactive elements, animated transitions, and a unique retro-futuristic design. The site showcases projects, skills, and experience in an engaging way.",
-    tech: ["React", "Styled Components", "Framer Motion", "Three.js"],
-    github: "https://github.com/itsanubhav009/portfolio",
-    external: "https://itsanubhav009.vercel.app",
-    date: "April 2024 - May 2024",
+    tech: ["React", "Styled Components", "Framer Motion"],
+    github: "https://github.com/itsanubhav009/anubhav_portfolio",
+    external: "https://anubhav-portfolio-one.vercel.app",
+    date: "June 2025 - July 2025",
     category: "web",
     imageUrl: "https://images.unsplash.com/photo-1502945015378-0e284ca1a5be?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
     keyFeatures: [
@@ -1829,10 +2190,9 @@ const Projects = () => {
   const [isBooting, setIsBooting] = useState(true);
   const [isGlitching, setIsGlitching] = useState(false);
   const [lowPerformanceMode, setLowPerformanceMode] = useState(false);
-  const { ref, controls } = useScrollReveal();
+  // Low threshold: the grid is taller than the screen, so 25% of it may never be visible
+  const { ref, controls } = useScrollReveal(0.01);
   
-  // Current date and time and username (updated with provided values)
-  const currentDateTime = "2025-07-11 14:47:49"; // Updated timestamp
   const username = "itsanubhav009";
   
   // Toggle performance mode

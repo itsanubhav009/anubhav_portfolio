@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import styled, { keyframes } from 'styled-components';
+import currentDateTime from '../utils/currentDateTime';
 import { motion } from 'framer-motion';
 import { useScrollReveal, variants } from '../utils/scrollReveal';
 
@@ -575,8 +576,6 @@ const Experience = () => {
   const [stars, setStars] = useState([]);
   const containerRef = useRef(null);
   
-  // Current date/time and username - exact values provided
-  const currentDateTime = "2025-07-08 08:08:36";
   const username = "itsanubhav009";
   
   // Generate random stars for the background
@@ -599,6 +598,35 @@ const Experience = () => {
   // Internship experience data
   const internships = [
     {
+      heading: "Current Role",
+      title: "Full-Stack Engineer (Remote Contract)",
+      company: "Blooph",
+      range: "July 2026 - Present",
+      points: [
+        "Building the blooph.com commerce platform for a US startup, shipped to web, Android and iOS from one Flutter codebase.",
+        "Worked directly with the client to take the catalog, cart and checkout from specification to deployment.",
+        "Designed the Prisma and PostgreSQL schema and shipped 100+ Node.js and Express API endpoints on it.",
+        "Built dashboards for buyers, sellers, drivers and admins, tracked with Firebase Analytics.",
+        "Wrote unit and integration tests that reach up to 90% coverage."
+      ],
+      icon: "🛒",
+      color: "#f76dc4",
+      technologies: ["Flutter", "Node.js", "Express", "Prisma", "PostgreSQL", "Firebase Analytics"]
+    },
+    {
+      heading: "Internships",
+      title: "Software Engineer Intern",
+      company: "Motive",
+      range: "Jan 2026 - July 2026",
+      points: [
+        "Brought Datadog and Luciq logging together across the Android modules, cutting error root-cause tracing from about a day to an hour.",
+        "Connected live hardware tracker data to the Equipment Monitoring module, so fleet operators see the status of their equipment."
+      ],
+      icon: "🚚",
+      color: "#64ffda",
+      technologies: ["Android", "Kotlin", "Datadog", "Luciq"]
+    },
+    {
       title: "Web Developer Intern",
       company: "Apex Planet",
       range: "May 2025 - June 2025",
@@ -616,7 +644,7 @@ const Experience = () => {
       company: "Zenqor (Stealth)",
       range: "Feb 2025 - May 2025",
       points: [
-        "Refactored 10+ API endpoints and optimized queries, improving response times under load.",
+        "Refactored 5 API endpoints and optimized their queries, cutting response time from 800 ms to 500 ms.",
         "Authored technical documentation for 5 core product features to enhance team onboarding."
       ],
       icon: "💻",
@@ -628,8 +656,8 @@ const Experience = () => {
       company: "CDAC",
       range: "July 2024 - Aug 2024",
       points: [
-        "Developed 7 Python scripts to automate security audits, saving 5+ hours of manual work weekly.",
-        "Implemented 15+ data validation rules to harden defenses against common vulnerabilities."
+        "Built Python scripts that simulate keystroke logging on Windows.",
+        "Benchmarked 4 ways to detect it, reaching 85% accuracy across controlled test runs."
       ],
       icon: "🔒",
       color: "#f76dc4",
@@ -685,11 +713,11 @@ const Experience = () => {
         variants={variants}
       >
         <StyledTimeline>
-          {/* Internships Section */}
-          <SectionHeading color="#9d00ff">Internships</SectionHeading>
-          
+          {/* Current role and internships */}
           {internships.map((item, i) => (
-            <StyledTimelineNode key={`intern-${i}`}>
+            <React.Fragment key={`intern-${i}`}>
+            {item.heading && <SectionHeading color="#9d00ff">{item.heading}</SectionHeading>}
+            <StyledTimelineNode>
               <StyledPlanetNode 
                 index={i}
                 nodeColor={item.color}
@@ -753,6 +781,7 @@ const Experience = () => {
                 </UserSignature>
               </StyledTimelineContent>
             </StyledTimelineNode>
+            </React.Fragment>
           ))}
           
           {/* Freelance Project Section with Dedicated Heading */}

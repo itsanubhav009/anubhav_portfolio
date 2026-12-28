@@ -689,7 +689,7 @@ const CRTEffect = styled.div`
 `;
 
 // Define the resume URL once, so it can be used in multiple places
-const RESUME_URL = "https://drive.google.com/file/d/1G3i8AejuSTkrrU99bPbsx89fItmUdIdq/view?usp=sharing";
+const RESUME_URL = "/Anubhav-Gupta-Resume.pdf";
 
 const navLinks = [
   { name: 'About', url: '#about' },
